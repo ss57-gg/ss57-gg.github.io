@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatesNFences Case Study | Sam Simpson</title>
+    <meta name="description" content="Case study: redesigning the GatesNFences website into a responsive, accessible online store.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap">
+        <a href="index.html" class="logo">Sam Simpson</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="index.html">Work</a>
+            <a href="index.html#about">About</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- intro -->
+<section class="cs-hero wrap">
+    <p class="eyebrow">Case Study</p>
+    <h1>GatesNFences: Redesigning a Gate &amp; Fence Store</h1>
+    <p class="lead">GatesNFences sells custom gates, fencing, gate operators, and access controls. Its website had confusing navigation, a different layout on almost every page, and no clear feedback when you clicked something. Over one semester, my team of four redesigned it, from paper sketches and two rounds of usability testing to a live, responsive store with a working cart and light and dark mode.</p>
+
+    <dl class="facts">
+        <div><dt>My role</dt><dd>Design lead: visual system, color, consistency, deployment</dd></div>
+        <div><dt>Team</dt><dd>Sam Simpson, Pratik Tanikella, Logan Turner, Sergio Alvarado-Ortiz</dd></div>
+        <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript, GitHub</dd></div>
+        <div><dt>Course</dt><dd>ITIS 4390 Interaction Design, UNC Charlotte, Fall 2026</dd></div>
+    </dl>
+    <p style="margin-top:24px"><a class="btn" href="https://ss57-gg.github.io/IntDesignTeam7/">View the live site</a></p>
+</section>
+
+<!-- 1. problem -->
+<section class="cs-section wrap">
+    <div class="read">
+        <p class="step">01 · The problem</p>
+        <h2>A store that was hard to shop</h2>
+        <p>The original GatesNFences.com is the site of a real gate and fence company. It worked as a catalog, but it was hard to use as a store. When we audited it, we found three main problems:</p>
+        <ul>
+            <li><strong>Confusing navigation.</strong> Too many top-level tabs, pages that repeated each other (several near-identical gate pages), and a payment step that sent you off to a different website.</li>
+            <li><strong>No consistency.</strong> Almost every page used its own layout, so text and boxes didn't line up and users had to re-learn each page. The site also wasn't optimized for phones.</li>
+            <li><strong>Little feedback or readability.</strong> Clicking something gave almost no visual cue of what was happening, and dense text sections were hard to scan.</li>
+        </ul>
+        <p>These problems hit the site's actual customers hardest: homeowners and businesses trying to compare gates, fences, and openers and then contact the company or place an order, often from a phone.</p>
+        <h3>Our design goals</h3>
+        <ol>
+            <li>Reduce visual clutter with one consistent layout across every page.</li>
+            <li>Make text easier to read by simplifying sections.</li>
+            <li>Cut payment errors with clear, easy-to-follow steps that stay on the site.</li>
+            <li>Add short descriptions so users know what each section contains.</li>
+            <li>Streamline navigation into a small set of clear product categories.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- 2. process -->
+<section class="cs-section wrap">
+    <div class="read">
+        <p class="step">02 · Process</p>
+        <h2>From grayscale wireframes to a working prototype</h2>
+        <p>We started on paper, sketching the home page, product pages, cart, payment, and contact screens for desktop and mobile. We cut the original site's long tab list down to four categories (Gates, Fences, Operators, Controls) and gave every page the same structure.</p>
+    </div>
+    <figure>
+        <img src="images/paper-sketch.jpg" alt="Hand-drawn paper sketch of a product page layout for the GatesNFences redesign" style="width:min(100%,420px)">
+        <figcaption>One of our early paper sketches: the same header, category buttons, and grid on every page.</figcaption>
+    </figure>
+    <div class="read">
+        <p>Next we moved to Figma with low-fidelity, grayscale wireframes. The course asked us to leave color out at this stage so feedback would focus on layout and flow, not styling. We designed the main screens (home, the four product categories, cart, and contact) at desktop and mobile sizes.</p>
+        <p>To make the prototype feel real enough to test, I built an interactive search bar: clicking it opens a list of suggested searches, and clicking anywhere else closes it. My first version used a variant swap, but that can't detect clicks outside the component, so I rebuilt it as an overlay with "close when clicking outside."</p>
+    </div>
+
+    <figure>
+        <img src="images/figma-prototype.jpg" alt="Grayscale Figma wireframe of the GatesNFences home page with the search suggestions open">
+        <figcaption>The low-fidelity Figma prototype. In the first test, the search overlay opened in the middle of the page instead of under the search bar, so I re-anchored it to the bar's exact position.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/figma-search.jpg" alt="Figma component showing the search bar's default state and its open state with recent searches">
+        <figcaption>The search bar component and its open state, with recent searches, which became the overlay in the prototype.</figcaption>
+    </figure>
+</section>
+
+<!-- 3. decisions -->
+<section class="cs-section wrap">
+    <div class="read">
+        <p class="step">03 · Design decisions</p>
+        <h2>Building it: what we chose and why</h2>
+        <p>Next we coded the prototype as a real site. Pratik built the header, navigation, cart, and product pages, Logan reworked the product photography, and I owned the visual system: how everything looks, and how it stays consistent from page to page.</p>
+
+        <div class="decision">
+            <h3>Mobile first, tested at two widths</h3>
+            <p>The original site wasn't built for phones, so we wrote every page for a 375px phone screen first, then added desktop layouts at 1024px and up, with a 1280px target. Every button and link is at least 44px tall so it's easy to tap.</p>
+        </div>
+
+        <div class="decision">
+            <h3>One shared design system instead of per-page styling</h3>
+            <p>With three people building pages in parallel, the biggest risk was every page looking a little different. I set up shared CSS variables for colors, type sizes, and spacing, plus a common page container and button style. A color or spacing change now happens in one place and applies everywhere.</p>
+        </div>
+
+        <div class="decision">
+            <h3>A green, earthy palette, checked for contrast</h3>
+            <p>When we moved to high fidelity, I chose deep greens that fit an outdoor product (wood, iron, landscaping) and ran every text and background pairing through a contrast check against the WCAG 4.5:1 minimum. Two combinations failed: light text on the accent green (4.2:1) and the secondary green used as text (2.3:1). So buttons use dark text, the secondary green is only used for panels and hovers, and I added a separate mid-green for borders so input boxes stay visible (3.9:1).</p>
+        </div>
+    </div>
+
+    <figure>
+        <img src="images/palette-tool.jpg" alt="Realtime Colors tool previewing the chosen green palette on a sample website">
+        <figcaption>Choosing the palette in Realtime Colors, which previews colors on a real page layout and generates matching light and dark versions.</figcaption>
+    </figure>
+
+    <div class="read">
+        <div class="decision">
+            <h3>Dark mode without a second set of styles</h3>
+            <p>The site has a light/dark toggle. Instead of styling every element twice, dark mode swaps the values of the same color variables. That meant replacing about a dozen hard-coded colors, like a white search dropdown and gray helper text, which would otherwise have stayed bright in dark mode.</p>
+        </div>
+
+        <div class="decision">
+            <h3>Consistent product cards</h3>
+            <p>The original product photos came in every shape and size, so the grid looked uneven. Logan put every product in the same framed card with its name underneath and removed the backgrounds from the operator and remote photos. When the frames cropped those product shots, cutting off parts of the remotes, I switched them to fit inside the frame so the whole product shows.</p>
+        </div>
+    </div>
+
+    <div class="pair">
+        <figure>
+            <span class="label">Framed, but cropped</span>
+            <img src="images/framed-cropped-controls.jpg" alt="Gate controls page where the remote control photos are cut off at the bottom of their frames">
+        </figure>
+        <figure>
+            <span class="label">Whole product visible</span>
+            <img src="images/framed-fixed-controls.jpg" alt="Gate controls page with each remote fully visible inside its frame">
+        </figure>
+    </div>
+    <p class="read" style="margin-top:12px; color:var(--muted); font-size:0.92rem">The frame fix: the same three remotes before and after switching from "fill the frame" to "fit inside the frame."</p>
+</section>
+
+<!-- 4. testing -->
+<section class="cs-section wrap">
+    <div class="read">
+        <p class="step">04 · Testing &amp; iteration</p>
+        <h2>What testing changed</h2>
+        <p>We tested twice before writing any code, and got critique from other groups after each build. In every round, everyone finished the tasks. What we learned came from where they <em>hesitated</em>, which taught us that a successful task can still hide a design problem.</p>
+
+        <h3>Round 1: Wireframe usability test</h3>
+        <p>Each of us ran a think-aloud test with one participant (4 in total), using four tasks: find the fence and gate options, check the cart total, send a contact message about installation, and find help with an order question. All 16 tasks were completed, and only one needed the question repeated, but the same three spots caused hesitation:</p>
+    </div>
+    <div class="table-scroll">
+        <table>
+            <thead><tr><th>What we saw</th><th>Evidence</th><th>What we changed</th></tr></thead>
+            <tbody>
+                <tr><td data-label="What we saw">The "Quick Links" label didn't tell people what was inside</td><td data-label="Evidence">"Quick Links?" / "Quick Links again?" Several testers asked before clicking it.</td><td data-label="What we changed">Replaced it with a labeled navigation bar (Contact, FAQ, Help).</td></tr>
+                <tr><td data-label="What we saw">The cart was easy to miss next to the search bar</td><td data-label="Evidence">"Oh, go to the cart up here?" Two testers hesitated finding it.</td><td data-label="What we changed">Kept the cart in its expected top-right spot, but made the icon bigger, added an item-count badge, and added space between it and the search.</td></tr>
+                <tr><td data-label="What we saw">Category buttons competed with search</td><td data-label="Evidence">"I'm not sure if it's the Fences button or search."</td><td data-label="What we changed">Made the Gates/Fences/Operators/Controls buttons bigger and separated them from the search bar.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <figure>
+        <img src="images/revised-wireframe.jpg" alt="Revised wireframe showing the cart icon with a red item-count badge and larger category buttons" style="width:min(100%,600px)">
+        <figcaption>The revised wireframe: a cart badge, bigger category buttons, and room between the search and the cart.</figcaption>
+    </figure>
+
+    <div class="read">
+        <h3>Round 2: Prototype usability test</h3>
+        <p>We tested the clickable Figma prototype with four participants aged 20 to 30, most of them regular online shoppers, including an apartment leasing manager who buys supplies online. The tasks were: go to the cart and back, search for gate controllers, and fill out the contact form on mobile. Times ranged from 2 to 20 seconds. The feedback pointed straight at the visual design:</p>
+        <ul>
+            <li><strong>"It wasn't always easy to tell what page I was on."</strong> Switching categories only changed the pictures.</li>
+            <li><strong>"The lack of color made it hard to see the difference"</strong> between buttons and plain text.</li>
+            <li>The home link looked like ordinary text, so one participant clicked around before finding it: "I don't see it." "Is this it?"</li>
+        </ul>
+        <p>This is where my work came in. Those findings became the brief for the high-fidelity build: a real color palette so clickable things look clickable, a title and short description at the top of every page, a highlighted tab for the current page, and a logo that always links home.</p>
+
+        <h3>Peer critique</h3>
+        <p>In class critiques, other groups praised the image pop-ups, the search hover, and the loading animation. After our coded build, one group said the photos looked inconsistent ("change the size and photos format to look more professional") and asked for more color. That feedback led to the framed product cards and the final color pass. They also tested dark mode and said the toggle "works great" and the images keep their correct colors.</p>
+        <p>Building it surfaced problems of its own. Checking every page at 375px and 1280px, I found the logo link was broken, every browser tab said "Cart," and screen readers announced the cart as the current page on every page. I fixed all three across the site.</p>
+    </div>
+</section>
+
+<!-- 5. outcome -->
+<section class="cs-section wrap">
+    <div class="read">
+        <p class="step">05 · The result</p>
+        <h2>A store that works on any screen</h2>
+        <p>The finished site is live on GitHub Pages. Customers land on a clear welcome banner, browse four product categories with consistent cards, open any product for details, add it to a working cart, and get in touch through the contact form, on a phone or a desktop, in light or dark mode.</p>
+        <p>Before the high-fidelity pass, pages had no titles, uneven photos, and no explanation of what to do. Now every page says what it is and how to use it.</p>
+    </div>
+
+    <div class="pair">
+        <figure>
+            <span class="label">Before</span>
+            <img src="images/before-home.jpg" alt="Earlier coded home page: two unframed product photos with no headline or explanation">
+        </figure>
+        <figure>
+            <span class="label">After</span>
+            <img src="images/final-home.jpg" alt="Final home page with welcome banner, Shop Gates button, featured product cards, and full footer">
+        </figure>
+    </div>
+
+    <div class="final-grid" style="margin-top:32px">
+        <figure style="margin:0">
+            <img src="images/final-gates-dark.jpg" alt="Final Gates page in dark mode with page title, intro text, and three framed gate cards">
+            <figcaption>The Gates page in dark mode.</figcaption>
+        </figure>
+        <figure style="margin:0">
+            <img class="mobile-shot" src="images/final-home-mobile.jpg" alt="Final home page on a 375px phone screen">
+            <figcaption>The home page on a phone (375px).</figcaption>
+        </figure>
+    </div>
+
+    <div class="read" style="margin-top:40px">
+        <h3>What I learned</h3>
+        <p>The most useful data from testing wasn't failure, since every task was completed. It was the pauses and the questions people asked out loud. My anthropology background made watching for those feel natural, and this project showed me how directly they translate into design changes. I also learned that on a team, consistency doesn't come from everyone being careful. It comes from a shared system that makes the consistent choice the easy one.</p>
+        <p><a class="btn" href="https://ss57-gg.github.io/IntDesignTeam7/">Visit the live site</a></p>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <span>&copy; 2026 Sam Simpson</span>
+        <a href="index.html">Back to all work</a>
+    </div>
+</footer>
+
+</body>
+</html>
